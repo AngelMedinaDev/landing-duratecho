@@ -1,344 +1,608 @@
 ---
-import { Image } from 'astro:assets';
-import Layout from '../layouts/Layout.astro';
-import logoDuraTecho from '../../public/duratecho.png';
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import logoDuraTecho from "../../public/duratecho.png";
 
 const whatsappNumber = "528126177552";
-const defaultWaMsg = "Hola DuraTecho, vengo de su página web. Me interesa una cotización para mi techo.";
+const defaultWaMsg =
+  "Hola DuraTecho, vengo de su página web. Me interesa una cotización para mi techo.";
+const encodedWaMsg = encodeURIComponent(defaultWaMsg);
 ---
 
 <Layout title="DuraTecho | Impermeabilización en Monterrey con Garantía">
-    
-    <!-- NAVEGACIÓN CON LOGO OFICIAL OPTIMIZADO -->
-    <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md px-6 py-4 flex justify-between items-center shadow-md border-b-4 border-[#f19201]">
-        <div class="flex items-center">
-            <Image src={logoDuraTecho} alt="Logo DuraTecho" class="h-10 w-auto object-contain" />
-        </div>
-        
-        <div class="hidden md:flex gap-8 font-title text-[#565656] font-medium text-sm tracking-widest uppercase">
-            <a href="#inicio" class="hover:text-[#f19201] transition-colors">Inicio</a>
-            <a href="#servicios" class="hover:text-[#f19201] transition-colors">Soluciones</a>
-            <a href="#galeria" class="hover:text-[#f19201] transition-colors">Proyectos</a>
-            <a href="#testimonios" class="hover:text-[#f19201] transition-colors">Reseñas</a>
-            <a href="#cotizar" class="hover:text-[#f19201] transition-colors">Cotizar</a>
-        </div>
+  <!-- NAVEGACIÓN CON LOGO OFICIAL OPTIMIZADO -->
+  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md px-6 py-4 flex justify-between items-center shadow-md border-b-4 border-[#f19201]">
+    <div class="flex items-center">
+      <Image
+        src={logoDuraTecho}
+        alt="Logo DuraTecho"
+        class="h-10 w-auto object-contain"
+      />
+    </div>
 
-        <a href={`https://wa.me/${whatsappNumber}?text=${defaultWaMsg}`} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="btn-whatsapp-directo bg-[#f19201] hover:bg-[#d68100] text-white px-5 py-2.5 rounded font-title uppercase tracking-wider font-bold transition-transform hover:scale-105 shadow-lg text-sm">
-            WhatsApp Directo
-        </a>
-    </nav>
+    <div class="hidden md:flex gap-8 font-title text-[#565656] font-medium text-sm tracking-widest uppercase">
+      <a href="#inicio" class="hover:text-[#f19201] transition-colors">
+        Inicio
+      </a>
+      <a href="#servicios" class="hover:text-[#f19201] transition-colors">
+        Soluciones
+      </a>
+      <a href="#galeria" class="hover:text-[#f19201] transition-colors">
+        Proyectos
+      </a>
+      <a href="#testimonios" class="hover:text-[#f19201] transition-colors">
+        Reseñas
+      </a>
+      <a href="#cotizar" class="hover:text-[#f19201] transition-colors">
+        Cotizar
+      </a>
+    </div>
 
-    <main class="pt-20 overflow-hidden">
-        
-        <!-- HERO SECTION -->
-        <section id="inicio" class="relative min-h-[90vh] flex items-center bg-[#565656] text-white px-6 lg:px-20 py-20">
-            <div class="absolute inset-0 z-0 bg-black/60">
-                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop" alt="Impermeabilización de techos Monterrey" class="w-full h-full object-cover opacity-50 mix-blend-overlay" fetchpriority="high" />
-            </div>
-
-            <div class="relative z-10 max-w-3xl reveal">
-                <div class="inline-block bg-[#f19201] text-white text-xs font-bold px-3 py-1 mb-6 font-title uppercase tracking-widest shadow-md">
-                    Impermeabilización Acrílica Residencial y Comercial
-                </div>
-                <h1 class="text-5xl md:text-7xl font-bold font-title uppercase leading-tight mb-6">
-                    Tu techo siempre <br><span class="text-[#f19201]">da señales.</span>
-                </h1>
-                <p class="text-lg md:text-xl font-body text-gray-200 mb-10 max-w-2xl">
-                    Las grietas pequeñas no son tan pequeñas. Somos los expertos en <strong>impermeabilización en Monterrey</strong>. Protegemos tu patrimonio con garantía de 5 años por escrito.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#cotizar" aria-label="Ir a la sección de cotización" class="bg-[#f19201] hover:bg-[#d68100] text-white font-title font-bold uppercase tracking-widest py-4 px-8 rounded shadow-lg transition-transform hover:-translate-y-1">
-                        Cotizar Diagnóstico
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- SERVICIOS REALES CON FOTOS DE LA OBRA -->
-        <section id="servicios" class="py-24 bg-white px-6">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">Nuestro Proceso</h2>
-                    <h3 class="text-4xl md:text-5xl font-title font-bold text-[#565656] uppercase">Impermeabilización Profesional</h3>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="bg-slate-50 border-t-4 border-[#f19201] p-8 shadow-md hover:shadow-xl transition-all reveal group">
-                        <img src="/img2.jpg" alt="Preparación de placa y raspado" loading="lazy" decoding="async" class="w-full h-64 object-cover object-top rounded mb-6 opacity-90 group-hover:opacity-100 transition-opacity">
-                        <h4 class="text-xl font-title font-bold text-[#565656] uppercase mb-3">Preparación de la Placa</h4>
-                        <p class="text-gray-700 font-body text-sm mb-2">No solo pintamos. Preparamos el terreno para máxima adherencia:</p>
-                        <ul class="list-disc pl-5 text-gray-700 font-body text-sm space-y-1">
-    <li>Raspado de material con falsa adherencia.</li>
-    <li>Barrido y sopleteado con aire a presión.</li>
-    <li>Retiro de asfáltico, chapopote y/o poliuretano viejo.</li>
-</ul>
-                    </div>
-                    <div class="bg-slate-50 border-t-4 border-[#565656] p-8 shadow-md hover:shadow-xl transition-all reveal group" style="transition-delay: 100ms;">
-                        <img src="/img4.jpg" alt="Aplicación de sellador y malla de refuerzo" loading="lazy" decoding="async" class="w-full h-64 object-cover object-center rounded mb-6 opacity-90 group-hover:opacity-100 transition-opacity">
-                        <h4 class="text-xl font-title font-bold text-[#565656] uppercase mb-3">Sellado e Impermeabilización</h4>
-                        <p class="text-gray-700 font-body text-sm mb-2">Aplicación técnica para evitar filtraciones:</p>
-                        <ul class="list-disc pl-5 text-gray-700 font-body text-sm space-y-1">
-                            <li>Aplicación de sellador tapaporos.</li>
-                            <li>Resane de grietas con cemento plástico.</li>
-                            <li>Doble capa de impermeabilizante acrílico.</li>
-                            <li>Colocación de malla de refuerzo estructural.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 border-t-4 border-[#f19201] p-8 shadow-md hover:shadow-xl transition-all reveal group" style="transition-delay: 200ms;">
-                        <img src="/img3.jpg" alt="Trabajo terminado con maniobra en minisplits" loading="lazy" decoding="async" class="w-full h-64 object-cover object-bottom rounded mb-6 opacity-90 group-hover:opacity-100 transition-opacity">
-                        <h4 class="text-xl font-title font-bold text-[#565656] uppercase mb-3">Trabajos Especiales</h4>
-                        <p class="text-gray-700 font-body text-sm mb-2">Nos adaptamos a las condiciones de tu propiedad:</p>
-                        <ul class="list-disc pl-5 text-gray-700 font-body text-sm space-y-1">
-                            <li>Maniobras seguras alrededor de celdas solares.</li>
-                            <li>Trabajo especializado en techos con desniveles.</li>
-                            <li>Cobertura en toda el área metropolitana.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN DE GALERÍA -->
-        <section id="galeria" class="py-24 bg-slate-50 px-6 border-t border-gray-200">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">Nuestro Trabajo</h2>
-                    <h3 class="text-4xl font-title font-bold text-[#565656] uppercase">Resultados que hablan solos</h3>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
-                    <div class="overflow-hidden rounded-lg shadow-md aspect-video md:col-span-2 group relative bg-black">
-                        <video src="/VideoDuraTecho.mp4" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 flex items-end p-6 pointer-events-none">
-                            <span class="text-white font-title font-bold uppercase tracking-wider text-sm">El Antes y Después</span>
-                        </div>
-                    </div>
-                    
-                    <div class="overflow-hidden rounded-lg shadow-md aspect-[9/16] md:aspect-auto md:h-full group relative bg-black">
-                        <img src="/img1.jpg" alt="Acabado final de impermeabilización" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 flex items-end p-6 pointer-events-none">
-                            <span class="text-white font-title font-bold uppercase tracking-wider text-sm">Acabado Premium</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN DE TESTIMONIOS -->
-        <section id="testimonios" class="py-24 bg-[#565656] px-6 text-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">Testimonios</h2>
-                    <h3 class="text-4xl font-title font-bold uppercase">Lo que dicen nuestros clientes</h3>
-                </div>
-                
-                <div class="grid md:grid-cols-3 gap-8 reveal">
-                    <div class="bg-white text-gray-800 p-8 rounded-lg shadow-lg relative">
-                        <div class="text-[#f19201] text-4xl font-title absolute -top-4 left-6">"</div>
-                        <p class="font-body text-sm mb-6 mt-2 italic">"Lo que más destaco de mi experiencia: Excelente trabajo, muy profesionales, puntuales, trabajaron limpio y me explicaron todo muy bien."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-[#f19201] rounded-full flex items-center justify-center text-white font-bold font-title">A</div>
-                            <div>
-                                <h4 class="font-title font-bold uppercase text-sm">Cliente Satisfecho</h4>
-                                <div class="text-[#f19201] text-xs">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white text-gray-800 p-8 rounded-lg shadow-lg relative">
-                        <div class="text-[#f19201] text-4xl font-title absolute -top-4 left-6">"</div>
-                        <p class="font-body text-sm mb-6 mt-2 italic">"Lo que más me gustó de DuraTecho: Tiempo de instalación y limpieza en el trabajo."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-[#565656] rounded-full flex items-center justify-center text-white font-bold font-title">EM</div>
-                            <div>
-                                <h4 class="font-title font-bold uppercase text-sm">Eloy M.</h4>
-                                <div class="text-[#f19201] text-xs">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white text-gray-800 p-8 rounded-lg shadow-lg relative">
-                        <div class="text-[#f19201] text-4xl font-title absolute -top-4 left-6">"</div>
-                        <p class="font-body text-sm mb-6 mt-2 italic">"Algo que valoré mucho del servicio fue: Información clara al instante, evidencia del antes y después del trabajo realizado."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-[#f19201] rounded-full flex items-center justify-center text-white font-bold font-title">JF</div>
-                            <div>
-                                <h4 class="font-title font-bold uppercase text-sm">Juan F.</h4>
-                                <div class="text-[#f19201] text-xs">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN BENEFICIOS -->
-        <section id="beneficios" class="py-24 bg-white px-6 border-y border-gray-200">
-            <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-                <div class="reveal">
-                    <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">Respaldo Total</h2>
-                    <h3 class="text-4xl font-title font-bold text-[#565656] uppercase mb-8">El trabajo bien hecho no se tiene que hacer dos veces.</h3>
-                    
-                    <div class="space-y-6">
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-[#f19201] text-white rounded flex items-center justify-center font-bold text-xl font-title">1</div>
-                            <div>
-                                <h4 class="font-bold text-lg text-[#565656] uppercase font-title">Garantía por Escrito</h4>
-                                <p class="text-gray-700 font-body">Te entregamos una garantía formal de 5 años en formato PDF. Tu inversión está protegida.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-[#565656] text-white rounded flex items-center justify-center font-bold text-xl font-title">2</div>
-                            <div>
-                                <h4 class="font-bold text-lg text-[#565656] uppercase font-title">Marcas Premium</h4>
-                                <p class="text-gray-700 font-body">Trabajamos exclusivamente con materiales de primera: Impac, Kover de Berel e ImperCrest.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="relative h-[500px] rounded-lg overflow-hidden shadow-2xl reveal">
-                    <img src="https://images.unsplash.com/photo-1608806667067-66ebd8b169e8?q=80&w=800&auto=format&fit=crop" alt="Equipo de profesionales trabajando" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-[#565656] to-transparent p-8">
-                        <p class="text-white font-title font-bold text-2xl uppercase tracking-wider">Expertos en reparación. Cada centímetro sellado está respaldado.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FORMULARIO -->
-        <section id="cotizar" class="py-24 bg-[#565656] px-6">
-            <div class="max-w-5xl mx-auto bg-white rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row reveal">
-                
-                <div class="md:w-2/5 bg-[#f19201] text-white p-10 flex flex-col justify-center relative overflow-hidden">
-                    <div class="relative z-10">
-                        <h3 class="text-3xl font-title font-bold uppercase mb-4">Agenda tu visita</h3>
-                        <p class="font-body mb-8 opacity-95">Mándanos un WhatsApp para evaluar tu techo y armarte un presupuesto en Monterrey.</p>
-                        <div class="font-title font-bold text-3xl tracking-widest mb-1">81 2617 7552</div>
-                        <p class="font-body text-sm opacity-80 uppercase tracking-widest mb-6">Línea Directa</p>
-                        <a href="tel:+528126177552" aria-label="Llamar a DuraTecho" class="inline-flex items-center gap-2 bg-white text-[#f19201] font-title font-bold uppercase tracking-widest py-3 px-6 rounded-md shadow-md hover:bg-gray-100 transition-colors w-fit">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-                            Llamar Ahora
-                        </a>
-                    </div>
-                </div>
-
-                <div class="md:w-3/5 p-10">
-                    <form id="wa-form" class="flex flex-col gap-6 font-body">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label for="nombre" class="block text-sm font-bold text-gray-800 mb-2">Nombre completo</label>
-                                <input type="text" id="nombre" name="nombre" aria-label="Ingresa tu nombre completo" required class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] transition-colors bg-transparent text-gray-800" placeholder="Ej. Juan Pérez">
-                            </div>
-                            <div>
-                                <label for="zona" class="block text-sm font-bold text-gray-800 mb-2">Zona o Municipio</label>
-                                <input type="text" id="zona" name="zona" aria-label="Ingresa tu zona o municipio" required class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] transition-colors bg-transparent text-gray-800" placeholder="Ej. Cumbres, Monterrey">
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <label for="problema" class="block text-sm font-bold text-gray-800 mb-2">¿Qué servicio buscas?</label>
-                            <select id="problema" name="problema" aria-label="Selecciona el servicio que buscas" class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] bg-white transition-colors cursor-pointer text-gray-800">
-                                <option value="Impermeabilización Acrílica">Impermeabilización Acrílica</option>
-                                <option value="Reparación de Goteras">Reparación de Goteras</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="detalles" class="block text-sm font-bold text-gray-800 mb-2">Detalles (Opcional)</label>
-                            <textarea id="detalles" name="detalles" aria-label="Ingresa detalles adicionales" rows="2" class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] transition-colors bg-transparent text-gray-800"></textarea>
-                        </div>
-
-                        <div>
-                            <button type="submit" aria-label="Enviar información por WhatsApp" class="w-full bg-[#565656] hover:bg-black text-white font-title font-bold uppercase tracking-widest py-4 px-6 rounded transition-colors flex justify-center items-center gap-2 group">
-                                Enviar a WhatsApp 
-                            </button>
-                            <p class="text-xs text-gray-500 mt-3 text-center">Al enviar, aceptas nuestra política de uso de datos.</p>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER CON LOGO OFICIAL OPTIMIZADO -->
-        <footer class="bg-[#111827] py-12 border-t-4 border-[#f19201]">
-            <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="text-center md:text-left flex flex-col md:flex-row items-center md:items-start gap-4">
-                    <Image src={logoDuraTecho} alt="Logo DuraTecho" class="h-12 w-auto grayscale opacity-80 object-contain" />
-                    <div>
-                        <p class="text-gray-400 font-body text-sm mt-1">Expertos en impermeabilización en Monterrey.</p>
-                        <p class="text-gray-400 font-body text-sm">duratechomx@gmail.com</p>
-                    </div>
-                </div>
-                
-                <div class="flex gap-4 mt-6 md:mt-0">
-                    <a href="https://www.facebook.com/DuraTechoMty" target="_blank" rel="noopener noreferrer" aria-label="Visitar página de Facebook" class="bg-gray-800 hover:bg-[#f19201] text-white p-3 rounded-full transition-colors">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="mt-12 pt-8 border-t border-gray-800 text-center flex flex-col items-center">
-                <p class="text-gray-500 font-body text-xs uppercase tracking-widest font-medium">© {new Date().getFullYear()} DuraTecho Monterrey.</p>
-                <p class="text-gray-600 font-body text-xs mt-3">
-                    Desarrollado por <a href="https://angelmedinarivas.dev" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#f19201] font-bold">Ángel Medina</a>
-                </p>
-            </div>
-        </footer>
-    </main>
-
-    <!-- BOTÓN WHATSAPP FLOTANTE -->
-    <a href={`https://wa.me/${whatsappNumber}?text=${defaultWaMsg}`} class="btn-whatsapp-directo fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:-rotate-6 transition-transform z-50 flex items-center justify-center" aria-label="Abrir chat de WhatsApp flotante" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 32 32" width="30" height="30" fill="white"><path d="M16 .396C7.163.396 0 7.56 0 16.396c0 2.89.756 5.6 2.078 7.96L.26 31.604l7.417-1.94A15.944 15.944 0 0016 32c8.837 0 16-7.163 16-16S24.837.396 16 .396zm0 29.07a13.01 13.01 0 01-6.63-1.83l-.475-.282-4.4 1.15 1.17-4.29-.31-.44a13.01 13.01 0 01-2.02-6.98C3.335 9.07 9.07 3.335 16 3.335S28.665 9.07 28.665 16 22.93 29.466 16 29.466zm7.36-9.73c-.4-.2-2.36-1.17-2.72-1.3-.36-.13-.62-.2-.88.2s-1 1.3-1.22 1.56c-.22.26-.44.3-.84.1s-1.7-.62-3.23-1.98c-1.2-1.06-2-2.36-2.24-2.76-.23-.4-.02-.62.18-.82.18-.18.4-.46.6-.7.2-.24.26-.4.4-.66.13-.26.07-.48-.03-.68s-.88-2.12-1.2-2.9c-.32-.77-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.04.48-.36.4-1.36 1.33-1.36 3.23s1.4 3.74 1.6 4c.2.26 2.76 4.22 6.7 5.92.94.4 1.67.64 2.24.82.94.3 1.8.26 2.48.16.76-.12 2.36-.96 2.7-1.9.34-.94.34-1.74.24-1.9-.1-.16-.36-.26-.76-.46z"/></svg>
+    <a
+      href={`https://wa.me/${whatsappNumber}?text=${encodedWaMsg}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contactar por WhatsApp"
+      class="btn-whatsapp-directo bg-[#f19201] hover:bg-[#d68100] text-white px-5 py-2.5 rounded font-title uppercase tracking-wider font-bold transition-transform hover:scale-105 shadow-lg text-sm"
+    >
+      WhatsApp Directo
     </a>
+  </nav>
+
+  <main class="pt-20 overflow-hidden">
+    <!-- HERO SECTION -->
+    <section
+      id="inicio"
+      class="relative min-h-[90vh] flex items-center bg-[#565656] text-white px-6 lg:px-20 py-20"
+    >
+      <div class="absolute inset-0 z-0 bg-black/60">
+        <img
+          src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop"
+          alt="Impermeabilización de techos Monterrey"
+          class="w-full h-full object-cover opacity-50 mix-blend-overlay"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="relative z-10 max-w-3xl reveal">
+        <div class="inline-block bg-[#f19201] text-white text-xs font-bold px-3 py-1 mb-6 font-title uppercase tracking-widest shadow-md">
+          Impermeabilización Acrílica Residencial y Comercial
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold font-title uppercase leading-tight mb-6">
+          Tu techo siempre <br />
+          <span class="text-[#f19201]">da señales.</span>
+        </h1>
+        <p class="text-lg md:text-xl font-body text-gray-200 mb-10 max-w-2xl">
+          Las grietas pequeñas no son tan pequeñas. Somos los expertos en{" "}
+          <strong>impermeabilización en Monterrey</strong>. Protegemos tu
+          patrimonio con garantía de 5 años por escrito.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="#cotizar"
+            aria-label="Ir a la sección de cotización"
+            class="bg-[#f19201] hover:bg-[#d68100] text-white font-title font-bold uppercase tracking-widest py-4 px-8 rounded shadow-lg transition-transform hover:-translate-y-1"
+          >
+            Cotizar Diagnóstico
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS REALES CON FOTOS DE LA OBRA -->
+    <section id="servicios" class="py-24 bg-white px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">
+            Nuestro Proceso
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-title font-bold text-[#565656] uppercase">
+            Impermeabilización Profesional
+          </h3>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-slate-50 border-t-4 border-[#f19201] p-8 shadow-md hover:shadow-xl transition-all reveal group">
+            <img
+              src="/img2.jpg"
+              alt="Preparación de placa y raspado"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-64 object-cover object-top rounded mb-6 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <h4 class="text-xl font-title font-bold text-[#565656] uppercase mb-3">
+              Preparación de la Placa
+            </h4>
+            <p class="text-gray-700 font-body text-sm mb-2">
+              No solo pintamos. Preparamos el terreno para máxima adherencia:
+            </p>
+            <ul class="list-disc pl-5 text-gray-700 font-body text-sm space-y-1">
+              <li>Raspado de material con falsa adherencia.</li>
+              <li>Barrido y sopleteado con aire a presión.</li>
+              <li>Retiro de asfáltico, chapopote y/o poliuretano viejo.</li>
+            </ul>
+          </div>
+          <div
+            class="bg-slate-50 border-t-4 border-[#565656] p-8 shadow-md hover:shadow-xl transition-all reveal group"
+            style="transition-delay: 100ms;"
+          >
+            <img
+              src="/img4.jpg"
+              alt="Aplicación de sellador y malla de refuerzo"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-64 object-cover object-center rounded mb-6 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <h4 class="text-xl font-title font-bold text-[#565656] uppercase mb-3">
+              Sellado e Impermeabilización
+            </h4>
+            <p class="text-gray-700 font-body text-sm mb-2">
+              Aplicación técnica para evitar filtraciones:
+            </p>
+            <ul class="list-disc pl-5 text-gray-700 font-body text-sm space-y-1">
+              <li>Aplicación de sellador tapaporos.</li>
+              <li>Resane de grietas con cemento plástico.</li>
+              <li>Doble capa de impermeabilizante acrílico.</li>
+              <li>Colocación de malla de refuerzo estructural.</li>
+            </ul>
+          </div>
+          <div
+            class="bg-slate-50 border-t-4 border-[#f19201] p-8 shadow-md hover:shadow-xl transition-all reveal group"
+            style="transition-delay: 200ms;"
+          >
+            <img
+              src="/img3.jpg"
+              alt="Trabajo terminado con maniobra en minisplits"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-64 object-cover object-bottom rounded mb-6 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <h4 class="text-xl font-title font-bold text-[#565656] uppercase mb-3">
+              Trabajos Especiales
+            </h4>
+            <p class="text-gray-700 font-body text-sm mb-2">
+              Nos adaptamos a las condiciones de tu propiedad:
+            </p>
+            <ul class="list-disc pl-5 text-gray-700 font-body text-sm space-y-1">
+              <li>Maniobras seguras alrededor de celdas solares.</li>
+              <li>Trabajo especializado en techos con desniveles.</li>
+              <li>Cobertura en toda el área metropolitana.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE GALERÍA -->
+    <section
+      id="galeria"
+      class="py-24 bg-slate-50 px-6 border-t border-gray-200"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">
+            Nuestro Trabajo
+          </h2>
+          <h3 class="text-4xl font-title font-bold text-[#565656] uppercase">
+            Resultados que hablan solos
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="overflow-hidden rounded-lg shadow-md aspect-video md:col-span-2 group relative bg-black">
+            <video
+              src="/VideoDuraTecho.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              class="w-full h-full object-cover"
+            ></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 flex items-end p-6 pointer-events-none">
+              <span class="text-white font-title font-bold uppercase tracking-wider text-sm">
+                El Antes y Después
+              </span>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-lg shadow-md aspect-[9/16] md:aspect-auto md:h-full group relative bg-black">
+            <img
+              src="/img1.jpg"
+              alt="Acabado final de impermeabilización"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 flex items-end p-6 pointer-events-none">
+              <span class="text-white font-title font-bold uppercase tracking-wider text-sm">
+                Acabado Premium
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE TESTIMONIOS -->
+    <section id="testimonios" class="py-24 bg-[#565656] px-6 text-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">
+            Testimonios
+          </h2>
+          <h3 class="text-4xl font-title font-bold uppercase">
+            Lo que dicen nuestros clientes
+          </h3>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 reveal">
+          <div class="bg-white text-gray-800 p-8 rounded-lg shadow-lg relative">
+            <div class="text-[#f19201] text-4xl font-title absolute -top-4 left-6">
+              "
+            </div>
+            <p class="font-body text-sm mb-6 mt-2 italic">
+              "Lo que más destaco de mi experiencia: Excelente trabajo, muy
+              profesionales, puntuales, trabajaron limpio y me explicaron todo
+              muy bien."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#f19201] rounded-full flex items-center justify-center text-white font-bold font-title">
+                A
+              </div>
+              <div>
+                <h4 class="font-title font-bold uppercase text-sm">
+                  Cliente Satisfecho
+                </h4>
+                <div class="text-[#f19201] text-xs">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white text-gray-800 p-8 rounded-lg shadow-lg relative">
+            <div class="text-[#f19201] text-4xl font-title absolute -top-4 left-6">
+              "
+            </div>
+            <p class="font-body text-sm mb-6 mt-2 italic">
+              "Lo que más me gustó de DuraTecho: Tiempo de instalación y
+              limpieza en el trabajo."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#565656] rounded-full flex items-center justify-center text-white font-bold font-title">
+                EM
+              </div>
+              <div>
+                <h4 class="font-title font-bold uppercase text-sm">Eloy M.</h4>
+                <div class="text-[#f19201] text-xs">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white text-gray-800 p-8 rounded-lg shadow-lg relative">
+            <div class="text-[#f19201] text-4xl font-title absolute -top-4 left-6">
+              "
+            </div>
+            <p class="font-body text-sm mb-6 mt-2 italic">
+              "Algo que valoré mucho del servicio fue: Información clara al
+              instante, evidencia del antes y después del trabajo realizado."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#f19201] rounded-full flex items-center justify-center text-white font-bold font-title">
+                JF
+              </div>
+              <div>
+                <h4 class="font-title font-bold uppercase text-sm">Juan F.</h4>
+                <div class="text-[#f19201] text-xs">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN BENEFICIOS -->
+    <section
+      id="beneficios"
+      class="py-24 bg-white px-6 border-y border-gray-200"
+    >
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <h2 class="text-[#f19201] font-title font-bold uppercase tracking-widest mb-2">
+            Respaldo Total
+          </h2>
+          <h3 class="text-4xl font-title font-bold text-[#565656] uppercase mb-8">
+            El trabajo bien hecho no se tiene que hacer dos veces.
+          </h3>
+
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-[#f19201] text-white rounded flex items-center justify-center font-bold text-xl font-title">
+                1
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#565656] uppercase font-title">
+                  Garantía por Escrito
+                </h4>
+                <p class="text-gray-700 font-body">
+                  Te entregamos una garantía formal de 5 años en formato PDF. Tu
+                  inversión está protegida.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-[#565656] text-white rounded flex items-center justify-center font-bold text-xl font-title">
+                2
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#565656] uppercase font-title">
+                  Marcas Premium
+                </h4>
+                <p class="text-gray-700 font-body">
+                  Trabajamos exclusivamente con materiales de primera: Impac,
+                  Kover de Berel e ImperCrest.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative h-[500px] rounded-lg overflow-hidden shadow-2xl reveal">
+          <img
+            src="https://images.unsplash.com/photo-1608806667067-66ebd8b169e8?q=80&w=800&auto=format&fit=crop"
+            alt="Equipo de profesionales trabajando"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-[#565656] to-transparent p-8">
+            <p class="text-white font-title font-bold text-2xl uppercase tracking-wider">
+              Expertos en reparación. Cada centímetro sellado está respaldado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section id="cotizar" class="py-24 bg-[#565656] px-6">
+      <div class="max-w-5xl mx-auto bg-white rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row reveal">
+        <div class="md:w-2/5 bg-[#f19201] text-white p-10 flex flex-col justify-center relative overflow-hidden">
+          <div class="relative z-10">
+            <h3 class="text-3xl font-title font-bold uppercase mb-4">
+              Agenda tu visita
+            </h3>
+            <p class="font-body mb-8 opacity-95">
+              Mándanos un WhatsApp para evaluar tu techo y armarte un
+              presupuesto en Monterrey.
+            </p>
+            <div class="font-title font-bold text-3xl tracking-widest mb-1">
+              81 2617 7552
+            </div>
+            <p class="font-body text-sm opacity-80 uppercase tracking-widest mb-6">
+              Línea Directa
+            </p>
+            <a
+              href="tel:+528126177552"
+              aria-label="Llamar a DuraTecho"
+              class="inline-flex items-center gap-2 bg-white text-[#f19201] font-title font-bold uppercase tracking-widest py-3 px-6 rounded-md shadow-md hover:bg-gray-100 transition-colors w-fit"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+              </svg>
+              Llamar Ahora
+            </a>
+          </div>
+        </div>
+
+        <div class="md:w-3/5 p-10">
+          <form id="wa-form" class="flex flex-col gap-6 font-body">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  for="nombre"
+                  class="block text-sm font-bold text-gray-800 mb-2"
+                >
+                  Nombre completo
+                </label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  aria-label="Ingresa tu nombre completo"
+                  required
+                  class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] transition-colors bg-transparent text-gray-800"
+                  placeholder="Ej. Juan Pérez"
+                />
+              </div>
+              <div>
+                <label
+                  for="zona"
+                  class="block text-sm font-bold text-gray-800 mb-2"
+                >
+                  Zona o Municipio
+                </label>
+                <input
+                  type="text"
+                  id="zona"
+                  name="zona"
+                  aria-label="Ingresa tu zona o municipio"
+                  required
+                  class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] transition-colors bg-transparent text-gray-800"
+                  placeholder="Ej. Cumbres, Monterrey"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="problema"
+                class="block text-sm font-bold text-gray-800 mb-2"
+              >
+                ¿Qué servicio buscas?
+              </label>
+              <select
+                id="problema"
+                name="problema"
+                aria-label="Selecciona el servicio que buscas"
+                class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] bg-white transition-colors cursor-pointer text-gray-800"
+              >
+                <option value="Impermeabilización Acrílica">
+                  Impermeabilización Acrílica
+                </option>
+                <option value="Reparación de Goteras">
+                  Reparación de Goteras
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="detalles"
+                class="block text-sm font-bold text-gray-800 mb-2"
+              >
+                Detalles (Opcional)
+              </label>
+              <textarea
+                id="detalles"
+                name="detalles"
+                aria-label="Ingresa detalles adicionales"
+                rows="2"
+                class="w-full border-b-2 border-gray-300 py-2 focus:outline-none focus:border-[#f19201] transition-colors bg-transparent text-gray-800"
+              ></textarea>
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                aria-label="Enviar información por WhatsApp"
+                class="w-full bg-[#565656] hover:bg-black text-white font-title font-bold uppercase tracking-widest py-4 px-6 rounded transition-colors flex justify-center items-center gap-2 group"
+              >
+                Enviar a WhatsApp
+              </button>
+              <p class="text-xs text-gray-500 mt-3 text-center">
+                Al enviar, aceptas nuestra política de uso de datos.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CON LOGO OFICIAL OPTIMIZADO -->
+    <footer class="bg-[#111827] py-12 border-t-4 border-[#f19201]">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-center md:text-left flex flex-col md:flex-row items-center md:items-start gap-4">
+          <Image
+            src={logoDuraTecho}
+            alt="Logo DuraTecho"
+            class="h-12 w-auto grayscale opacity-80 object-contain"
+          />
+          <div>
+            <p class="text-gray-400 font-body text-sm mt-1">
+              Expertos en impermeabilización en Monterrey.
+            </p>
+            <p class="text-gray-400 font-body text-sm">duratechomx@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 mt-6 md:mt-0">
+          <a
+            href="https://www.facebook.com/DuraTechoMty"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visitar página de Facebook"
+            class="bg-gray-800 hover:bg-[#f19201] text-white p-3 rounded-full transition-colors"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-gray-800 text-center flex flex-col items-center">
+        <p class="text-gray-500 font-body text-xs uppercase tracking-widest font-medium">
+          © {new Date().getFullYear()} DuraTecho Monterrey.
+        </p>
+        <p class="text-gray-600 font-body text-xs mt-3">
+          Desarrollado por{" "}
+          <a
+            href="https://angelmedinarivas.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-[#f19201] font-bold"
+          >
+            Ángel Medina
+          </a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- BOTÓN WHATSAPP FLOTANTE -->
+  <a
+    href={`https://wa.me/${whatsappNumber}?text=${encodedWaMsg}`}
+    class="btn-whatsapp-directo fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:-rotate-6 transition-transform z-50 flex items-center justify-center"
+    aria-label="Abrir chat de WhatsApp flotante"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="white">
+      <path d="M16 .396C7.163.396 0 7.56 0 16.396c0 2.89.756 5.6 2.078 7.96L.26 31.604l7.417-1.94A15.944 15.944 0 0016 32c8.837 0 16-7.163 16-16S24.837.396 16 .396zm0 29.07a13.01 13.01 0 01-6.63-1.83l-.475-.282-4.4 1.15 1.17-4.29-.31-.44a13.01 13.01 0 01-2.02-6.98C3.335 9.07 9.07 3.335 16 3.335S28.665 9.07 28.665 16 22.93 29.466 16 29.466zm7.36-9.73c-.4-.2-2.36-1.17-2.72-1.3-.36-.13-.62-.2-.88.2s-1 1.3-1.22 1.56c-.22.26-.44.3-.84.1s-1.7-.62-3.23-1.98c-1.2-1.06-2-2.36-2.24-2.76-.23-.4-.02-.62.18-.82.18-.18.4-.46.6-.7.2-.24.26-.4.4-.66.13-.26.07-.48-.03-.68s-.88-2.12-1.2-2.9c-.32-.77-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.04.48-.36.4-1.36 1.33-1.36 3.23s1.4 3.74 1.6 4c.2.26 2.76 4.22 6.7 5.92.94.4 1.67.64 2.24.82.94.3 1.8.26 2.48.16.76-.12 2.36-.96 2.7-1.9.34-.94.34-1.74.24-1.9-.1-.16-.36-.26-.76-.46z" />
+    </svg>
+  </a>
 </Layout>
 
 <script is:inline>
-    // 1. Animaciones
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, { threshold: 0.15 });
-    
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // 2. Evento de formulario para WhatsApp y Google Analytics
-    document.getElementById('wa-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        if (typeof gtag === 'function') {
-            gtag('event', 'generar_prospecto', {
-                'event_category': 'WhatsApp',
-                'event_label': 'Formulario Principal'
-            });
+  // 1. Animaciones
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
         }
-        
-        const nombre = document.getElementById('nombre').value;
-        const problema = document.getElementById('problema').value;
-        const zona = document.getElementById('zona').value;
-        const detalles = document.getElementById('detalles').value;
-        
-        const telefono = "528126177552"; 
-        
-        let mensaje = `Hola DuraTecho, me interesa una cotización.%0A%0A*Mis datos:*%0A- Nombre: ${nombre}%0A- Servicio: ${problema}%0A- Zona: ${zona}`;
-        if (detalles) { mensaje += `%0A- Detalles: ${detalles}`; }
-        
-        const url = `https://wa.me/${telefono}?text=${mensaje}`;
-        window.open(url, '_blank');
-    });
+      });
+    },
+    { threshold: 0.15 },
+  );
 
-    // 3. Evento para botones directos de WhatsApp en Analytics
-    document.querySelectorAll('.btn-whatsapp-directo').forEach(boton => {
-        boton.addEventListener('click', function() {
-            if (typeof gtag === 'function') {
-                gtag('event', 'clic_whatsapp_directo', {
-                    'event_category': 'WhatsApp',
-                    'event_label': 'Botón Flotante o Menú'
-                });
-            }
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+  // 2. Evento de formulario para WhatsApp y Google Analytics
+  document.getElementById("wa-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (typeof gtag === "function") {
+      gtag("event", "generar_prospecto", {
+        event_category: "WhatsApp",
+        event_label: "Formulario Principal",
+      });
+    }
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const problema = document.getElementById("problema").value;
+    const zona = document.getElementById("zona").value.trim();
+    const detalles = document.getElementById("detalles").value.trim();
+
+    const telefono = "528126177552";
+
+    let texto = `Hola DuraTecho, me interesa una cotización.\n\n*Mis datos:*\n- Nombre: ${nombre}\n- Servicio: ${problema}\n- Zona: ${zona}`;
+    if (detalles) {
+      texto += `\n- Detalles: ${detalles}`;
+    }
+
+    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank");
+  });
+
+  // 3. Evento para botones directos de WhatsApp en Analytics
+  document.querySelectorAll(".btn-whatsapp-directo").forEach((boton) => {
+    boton.addEventListener("click", function () {
+      if (typeof gtag === "function") {
+        gtag("event", "clic_whatsapp_directo", {
+          event_category: "WhatsApp",
+          event_label: "Botón Flotante o Menú",
         });
+      }
     });
+  });
 </script>

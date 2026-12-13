@@ -2,6 +2,10 @@
 import '../styles/global.css';
 
 const { title } = Astro.props;
+const pageTitle = title || "DuraTecho | Especialistas en Impermeabilización en Monterrey";
+const pageDescription = "Impermeabilización acrílica residencial y comercial con garantía de 5 años por escrito. Usamos marcas premium: Impac, Berel y Crest. Cotiza en Monterrey.";
+const siteUrl = "https://duratecho.com.mx";
+const gaId = "G-FLJDK7ZS1J";
 ---
 
 <!doctype html>
@@ -16,43 +20,71 @@ const { title } = Astro.props;
         <meta name="generator" content={Astro.generator} />
         
         <!-- SEO Local y Meta Tags -->
-        <title>{title || "DuraTecho | Especialistas en Impermeabilización en Monterrey"}</title>
-        <meta name="description" content="Impermeabilización acrílica residencial y comercial con garantía de 5 años por escrito. Usamos marcas premium: Impac, Berel y Crest. Cotiza en Monterrey." />
-        <meta name="keywords" content="impermeabilizacion, Monterrey, goteras, techos, reparar techo, Impac, Berel, Crest" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content="impermeabilizacion, Monterrey, impermeabilizacion residencial, impermeabilizacion comercial, goteras, techos, reparar techo, Impac, Berel, Crest" />
         <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={`${siteUrl}/`} />
+
+        <!-- Open Graph (WhatsApp y Facebook) -->
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_MX" />
+        <meta property="og:url" content={`${siteUrl}/`} />
+        <meta property="og:site_name" content="DuraTecho" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={`${siteUrl}/duratecho.png`} />
+
+        <!-- Twitter / X Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content={`${siteUrl}/duratecho.png`} />
         
         <!-- Schema.org para Inteligencia Artificial y Google Maps -->
-        <script type="application/ld+json">
+        <script type="application/ld+json" is:inline>
             {
               "@context": "https://schema.org",
               "@type": "RoofingContractor",
               "name": "DuraTecho",
+              "description": "Impermeabilización acrílica residencial y comercial en Monterrey con garantía de 5 años por escrito.",
               "image": "https://duratecho.com.mx/duratecho.png",
               "telephone": "+528126177552",
+              "email": "duratechomx@gmail.com",
+              "url": "https://duratecho.com.mx",
+              "sameAs": [
+                "https://www.facebook.com/DuraTechoMty"
+              ],
+              "areaServed": {
+                "@type": "City",
+                "name": "Monterrey"
+              },
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Monterrey",
                 "addressRegion": "N.L.",
                 "addressCountry": "MX"
-              },
-              "url": "https://duratecho.com.mx"
+              }
             }
         </script>
 
         <!-- Fuentes de Google (Montserrat) -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-        <!-- Google Analytics (El puente para medir los clics) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" is:inline></script>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'G-XXXXXXXXXX');
-        </script>
+        <!-- Google Analytics -->
+        {gaId && (
+            <>
+                <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} is:inline></script>
+                <script define:vars={{ gaId }}>
+                  window.dataLayer = window.dataLayer || [];
+                  window.gtag = function(){window.dataLayer.push(arguments);};
+                  window.gtag('js', new Date());
+                  window.gtag('config', gaId);
+                </script>
+            </>
+        )}
     </head>
     <body class="m-0 w-full min-h-screen bg-[#F8F9FA] font-sans antialiased text-slate-800">
         <slot />
